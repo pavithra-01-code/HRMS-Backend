@@ -24,15 +24,15 @@ public class IndiaV1BaselineProtectionTests
     }
 
     [Fact]
-    public void Dharshan_v1_regression_tests_remain_in_suite()
+    public void Pavithra_v1_regression_tests_remain_in_suite()
     {
         var tests = typeof(SalaryCalculationEngineTests)
             .GetMethods(BindingFlags.Instance | BindingFlags.Public)
             .Select(method => method.Name)
             .ToHashSet(StringComparer.Ordinal);
-        Assert.Contains("Dharshan_2lakh_nov_yearly_tds_projects_remaining_fy_months", tests);
-        Assert.Contains("Dharshan_2lakh_prior_tds_reduces_monthly_withholding", tests);
-        Assert.Contains("Dharshan_2lakh_full_lop_zeroes_tds", tests);
+        Assert.Contains("Pavithra_2lakh_nov_yearly_tds_projects_remaining_fy_months", tests);
+        Assert.Contains("Pavithra_2lakh_prior_tds_reduces_monthly_withholding", tests);
+        Assert.Contains("Pavithra_2lakh_full_lop_zeroes_tds", tests);
         Assert.Contains("Yearly_tds_uses_ytd_plus_projected_remaining_not_gross_times_twelve_alone", tests);
     }
 

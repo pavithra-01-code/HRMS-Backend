@@ -3,7 +3,7 @@ SET ANSI_NULLS ON;
 SET NOCOUNT ON;
 GO
 
-DECLARE @Email nvarchar(256) = N'dharshan.c@aetraminfotech.com';
+DECLARE @Email nvarchar(256) = N'pavithra.c@aetraminfotech.com';
 DECLARE @PeriodStart date = '2026-09-01';
 DECLARE @PeriodEnd date = '2026-09-30';
 

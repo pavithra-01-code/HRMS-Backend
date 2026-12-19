@@ -65,7 +65,7 @@ public class SpecialPermissionLeaveTests
     [Fact]
     public void Balance_reconciles_with_ledger_and_prevents_double_deduction()
     {
-        // Dharshan receives 10 days, transfers 2 days -> available 8
+        // Pavithra receives 10 days, transfers 2 days -> available 8
         Assert.Equal(8m, SplRules.ComputeAvailable(entitled: 10m, received: 0m, transferredOut: 2m, reserved: 0m, consumed: 0m, expired: 0m));
 
         // Recipient receives 2 days, reserves 1 day (pending) -> available 1

@@ -4,7 +4,7 @@ SET NOCOUNT ON;
 GO
 
 -- Look up the attached-slip employee from HRMS. Email and code are search keys only.
-DECLARE @Email nvarchar(256) = N'dharshan.c@aetraminfotech.com';
+DECLARE @Email nvarchar(256) = N'pavithra.c@aetraminfotech.com';
 DECLARE @EmployeeCode nvarchar(50) = N'ATM_IT090';
 
 DECLARE @EmployeeId bigint, @CompanyId bigint, @JoinDate date, @ResolvedCode nvarchar(50);

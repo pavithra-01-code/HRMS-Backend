@@ -451,7 +451,7 @@ public class SalaryCalculationEngineTests
         Assert.Equal("Completed", completed.Tds?.Status);
     }
 
-    static StatutorySpec DharshanYearlyTdsRule(bool considerDeclarations = true) =>
+    static StatutorySpec PavithraYearlyTdsRule(bool considerDeclarations = true) =>
         new(
             "TDS", "IN", null, null, null, null, true, null, null,
             "0:400000:0|400001:800000:5|800001:1200000:10|1200001:1600000:15|1600001:2000000:20|2000001:2400000:25|2400000::30",
@@ -462,10 +462,10 @@ public class SalaryCalculationEngineTests
             "New", "2026-27");
 
     [Fact]
-    public void Dharshan_2lakh_nov_yearly_tds_projects_remaining_fy_months()
+    public void Pavithra_2lakh_nov_yearly_tds_projects_remaining_fy_months()
     {
         // Nov FY2026-27: remaining after current = Dec–Mar (4). Master 2L, approved declarations 1.5L.
-        var statutes = Statutes.Concat([DharshanYearlyTdsRule()]).ToArray();
+        var statutes = Statutes.Concat([PavithraYearlyTdsRule()]).ToArray();
         var result = SalaryCalculationEngine.Calculate(
             200000m,
             AetramPack(),
@@ -494,9 +494,9 @@ public class SalaryCalculationEngineTests
     }
 
     [Fact]
-    public void Dharshan_2lakh_prior_tds_reduces_monthly_withholding()
+    public void Pavithra_2lakh_prior_tds_reduces_monthly_withholding()
     {
-        var statutes = Statutes.Concat([DharshanYearlyTdsRule()]).ToArray();
+        var statutes = Statutes.Concat([PavithraYearlyTdsRule()]).ToArray();
         var none = SalaryCalculationEngine.Calculate(
             200000m, AetramPack(), statutes, new AttendanceInput(30, 30, 0, 0, 0, 0),
             payrollMonth: 11, approvedTaxDeductionAnnual: 150000m, taxRegime: "New",
@@ -512,9 +512,9 @@ public class SalaryCalculationEngineTests
     }
 
     [Fact]
-    public void Dharshan_2lakh_full_lop_zeroes_tds()
+    public void Pavithra_2lakh_full_lop_zeroes_tds()
     {
-        var statutes = Statutes.Concat([DharshanYearlyTdsRule()]).ToArray();
+        var statutes = Statutes.Concat([PavithraYearlyTdsRule()]).ToArray();
         var result = SalaryCalculationEngine.Calculate(
             200000m, AetramPack(), statutes,
             new AttendanceInput(21, 0, 0, 0, 0, 0, 0, 21, 21),
@@ -526,9 +526,9 @@ public class SalaryCalculationEngineTests
     }
 
     [Fact]
-    public void Dharshan_2lakh_missing_declarations_uses_standard_deduction_only()
+    public void Pavithra_2lakh_missing_declarations_uses_standard_deduction_only()
     {
-        var statutes = Statutes.Concat([DharshanYearlyTdsRule(considerDeclarations: true)]).ToArray();
+        var statutes = Statutes.Concat([PavithraYearlyTdsRule(considerDeclarations: true)]).ToArray();
         var withDecl = SalaryCalculationEngine.Calculate(
             200000m, AetramPack(), statutes, new AttendanceInput(30, 30, 0, 0, 0, 0),
             payrollMonth: 11, approvedTaxDeductionAnnual: 150000m, taxRegime: "New",

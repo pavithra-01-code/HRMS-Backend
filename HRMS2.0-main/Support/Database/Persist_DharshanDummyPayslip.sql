@@ -3,7 +3,7 @@ SET ANSI_NULLS ON;
 SET NOCOUNT ON;
 GO
 
-DECLARE @Email nvarchar(256) = N'dharshan.c@aetraminfotech.com';
+DECLARE @Email nvarchar(256) = N'pavithra.c@aetraminfotech.com';
 DECLARE @EmployeeId bigint, @CompanyId bigint;
 SELECT @EmployeeId = u.EmployeeId, @CompanyId = u.CompanyId
 FROM sec.[User] u

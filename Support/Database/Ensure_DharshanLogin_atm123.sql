@@ -1,10 +1,10 @@
-/* Ensure dharshan.c@aetraminfotech.com can sign in with atm@123 (Employee role). Idempotent. */
+/* Ensure pavithra.c@aetraminfotech.com can sign in with atm@123 (Employee role). Idempotent. */
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 SET NOCOUNT ON;
 GO
 
-DECLARE @Email nvarchar(256) = N'dharshan.c@aetraminfotech.com';
+DECLARE @Email nvarchar(256) = N'pavithra.c@aetraminfotech.com';
 -- BCrypt hash for atm@123 (BCrypt.Net-Next)
 DECLARE @Hash nvarchar(500) = N'$2a$11$bu8Xiz4IILIi2DBS63nbYuQlQ5WuZ20xkIH86dZ9ifqwWPeYVxGme';
 DECLARE @EmployeeId bigint;
@@ -35,16 +35,16 @@ IF @EmployeeId IS NULL
 BEGIN
     SELECT TOP 1 @CompanyId = Id FROM org.Company WHERE IsDeleted = 0 ORDER BY Id;
     IF @CompanyId IS NULL
-        THROW 50001, 'No company found to attach Dharshan login.', 1;
+        THROW 50001, 'No company found to attach Pavithra login.', 1;
 
     INSERT INTO emp.Employee (
         PublicId, CompanyId, EmployeeCode, FirstName, LastName, WorkEmail, JoinDate,
         EmploymentType, EmploymentStatus, IsActive, CreatedDate, IsDeleted)
     VALUES (
-        NEWID(), @CompanyId, N'ATM_IT090', N'Dharshan', N'C', @Email, CAST(SYSUTCDATETIME() AS date),
+        NEWID(), @CompanyId, N'ATM_IT090', N'Pavithra', N'C', @Email, CAST(SYSUTCDATETIME() AS date),
         N'Full-time', N'Active', 1, SYSUTCDATETIME(), 0);
     SET @EmployeeId = SCOPE_IDENTITY();
-    SET @First = N'Dharshan';
+    SET @First = N'Pavithra';
     SET @Last = N'C';
     PRINT 'CREATED_EMPLOYEE';
 END
@@ -72,7 +72,7 @@ BEGIN
         EmployeeId, EmailConfirmed, IsActive, IsSystemAdmin, CreatedDate, IsDeleted)
     VALUES (
         NEWID(), @CompanyId, @Email, UPPER(@Email), @Hash,
-        ISNULL(@First, N'Dharshan'), ISNULL(@Last, N'C'), @Phone,
+        ISNULL(@First, N'Pavithra'), ISNULL(@Last, N'C'), @Phone,
         @EmployeeId, 1, 1, 0, SYSUTCDATETIME(), 0);
     SET @UserId = SCOPE_IDENTITY();
     PRINT CONCAT('CREATED_USER=', @UserId);
@@ -85,7 +85,7 @@ BEGIN
         EmailConfirmed = 1,
         EmployeeId = ISNULL(EmployeeId, @EmployeeId),
         CompanyId = ISNULL(CompanyId, @CompanyId),
-        FirstName = ISNULL(NULLIF(FirstName, N''), ISNULL(@First, N'Dharshan')),
+        FirstName = ISNULL(NULLIF(FirstName, N''), ISNULL(@First, N'Pavithra')),
         LastName = ISNULL(NULLIF(LastName, N''), ISNULL(@Last, N'C')),
         ModifiedDate = SYSUTCDATETIME()
     WHERE Id = @UserId;

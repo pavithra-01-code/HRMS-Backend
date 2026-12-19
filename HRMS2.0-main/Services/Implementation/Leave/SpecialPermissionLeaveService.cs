@@ -20,7 +20,7 @@ public sealed class SpecialPermissionLeaveService(
 {
     static readonly string[] InitialLeaderSearchNames =
     [
-        "Dharshan",
+        "Pavithra",
         "Dhanajeyan",
         "Sankaraman",
         "Anand",

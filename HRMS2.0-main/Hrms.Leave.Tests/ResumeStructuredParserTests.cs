@@ -10,8 +10,8 @@ namespace Hrms.Leave.Tests;
 public class ResumeStructuredParserTests
 {
     const string SampleResume = """
-        Dharshan C
-        dharshan.c@email.com | +91 98765 43210
+        Pavithra C
+        pavithra.c@email.com | +91 98765 43210
         Location: Chennai, Tamil Nadu, India 600001
         DOB: 15 Mar 1998
         Gender: Male
@@ -43,7 +43,7 @@ public class ResumeStructuredParserTests
         var result = ResumeStructuredParser.Parse(SampleResume);
 
         Assert.Equal("Succeeded", result.Summary.Status);
-        Assert.Equal("Dharshan", result.Personal.FirstName);
+        Assert.Equal("Pavithra", result.Personal.FirstName);
         Assert.Equal("C", result.Personal.LastName);
         Assert.Equal("+91", result.Personal.CountryCode);
         Assert.Equal("98765 43210", result.Personal.Phone);
@@ -81,7 +81,7 @@ public class ResumeStructuredParserTests
         const string resume = """
             DHARSHAN CHINNARAJ
             Senior Software Developer
-            Tamil Nadu, India | +91 97906 12143 | dharshanchinnaraj@gmail.com
+            Tamil Nadu, India | +91 97906 12143 | pavithrachinnaraj@gmail.com
 
             PROFESSIONAL SUMMARY
             Senior Software Engineer with 10+ years of experience.
@@ -171,7 +171,7 @@ public class ResumeStructuredParserTests
                 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
                 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
                   <w:body>
-                    <w:p><w:r><w:t>Dharshan C</w:t></w:r></w:p>
+                    <w:p><w:r><w:t>Pavithra C</w:t></w:r></w:p>
                     <w:p><w:r><w:t>Skills</w:t></w:r></w:p>
                     <w:p><w:r><w:t>SQL, Power BI, Excel</w:t></w:r></w:p>
                   </w:body>
@@ -183,9 +183,9 @@ public class ResumeStructuredParserTests
         var extractor = new DocumentResumeTextExtractor(NullLogger<DocumentResumeTextExtractor>.Instance);
         Assert.True(extractor.IsAvailable);
 
-        var text = await extractor.ExtractAsync(ms, "Dharshan_Resume.docx", CancellationToken.None);
+        var text = await extractor.ExtractAsync(ms, "Pavithra_Resume.docx", CancellationToken.None);
         Assert.NotNull(text);
-        Assert.Contains("Dharshan C", text);
+        Assert.Contains("Pavithra C", text);
         Assert.Contains("Power BI", text);
     }
 
@@ -196,16 +196,16 @@ public class ResumeStructuredParserTests
         var document = new iTextSharp.text.Document();
         iTextSharp.text.pdf.PdfWriter.GetInstance(document, ms);
         document.Open();
-        document.Add(new iTextSharp.text.Paragraph("Dharshan C"));
+        document.Add(new iTextSharp.text.Paragraph("Pavithra C"));
         document.Add(new iTextSharp.text.Paragraph("Skills: SQL, Power BI, Excel"));
         document.Close();
         ms.Position = 0;
 
         var extractor = new DocumentResumeTextExtractor(NullLogger<DocumentResumeTextExtractor>.Instance);
-        var text = await extractor.ExtractAsync(ms, "Dharshan_Resume.pdf", CancellationToken.None);
+        var text = await extractor.ExtractAsync(ms, "Pavithra_Resume.pdf", CancellationToken.None);
 
         Assert.NotNull(text);
-        Assert.Contains("Dharshan C", text);
+        Assert.Contains("Pavithra C", text);
         Assert.Contains("Power BI", text);
     }
 }
