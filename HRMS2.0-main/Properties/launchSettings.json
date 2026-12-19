@@ -10,7 +10,7 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    "Hrms.Api (Local uathrms)": {
+    "Hrms.Api (Local hrms)": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": false,
@@ -20,7 +20,7 @@
         "ConnectionStrings__Active": "Local"
       }
     },
-    "Hrms.Api (Remote uatHRMS)": {
+    "Hrms.Api (Remote HRMS)": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": false,

@@ -7,8 +7,8 @@
   Requires: dotnet-ef tool, and a Backend project that references Microsoft.EntityFrameworkCore.SqlServer
   and Microsoft.EntityFrameworkCore.Design.
 .EXAMPLE
-  .\Scaffold-Entities.ps1 -Server localhost -Database uatHRMS
-  .\Scaffold-Entities.ps1 -Server localhost -Database uatHRMS -User sa   # password read from SQLCMDPASSWORD
+  .\Scaffold-Entities.ps1 -Server localhost -Database HRMS
+  .\Scaffold-Entities.ps1 -Server localhost -Database HRMS -User sa   # password read from SQLCMDPASSWORD
 #>
 [CmdletBinding()]
 param(

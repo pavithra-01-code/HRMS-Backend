@@ -1,5 +1,5 @@
 /*
-  PROPOSAL / REVIEW ONLY — Option A validation for Local uathrms.
+  PROPOSAL / REVIEW ONLY — Option A validation for Local hrms.
   Read-only checks. Safe to run after 900/901. Does not modify data.
 */
 SET NOCOUNT ON;

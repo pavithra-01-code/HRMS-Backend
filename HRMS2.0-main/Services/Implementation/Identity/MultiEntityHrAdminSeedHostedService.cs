@@ -17,7 +17,7 @@ public sealed class MultiEntityHrAdminSeedHostedService(
     ILogger<MultiEntityHrAdminSeedHostedService> logger) : IHostedService
 {
     const string DefaultPassword = "atm@123";
-    /// <summary>Prefer ABS (LocalDB), then AIPL (Remote uatHRMS) — both carry IN/AE legal entities.</summary>
+    /// <summary>Prefer ABS (LocalDB), then AIPL (Remote HRMS) — both carry IN/AE legal entities.</summary>
     static readonly string[] PreferredCompanyCodes = ["ABS", "AIPL", "ABSL"];
 
     static readonly (string Email, string FirstName, string LastName, string CountryCode)[] HrFixtures =

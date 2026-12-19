@@ -404,7 +404,7 @@ public sealed class AttendanceSchemaPatchHostedService(
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
     /// <summary>
-    /// uatHRMS may contain WFH rows approved before web punch defaulted on; enable punch for approved WFH covering company today.
+    /// HRMS may contain WFH rows approved before web punch defaulted on; enable punch for approved WFH covering company today.
     /// </summary>
     static async Task RepairApprovedWfhWebPunchFlagsAsync(HrmsDbContext db, CancellationToken cancellationToken)
     {

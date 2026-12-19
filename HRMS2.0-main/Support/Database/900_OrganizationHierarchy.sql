@@ -1,6 +1,6 @@
 /*
   PROPOSAL / REVIEW ONLY — Option A organization hierarchy (additive DDL).
-  Target DB: Local uathrms only. Do NOT run without explicit approval.
+  Target DB: Local hrms only. Do NOT run without explicit approval.
 
   Creates:
     org.OrganizationGroup

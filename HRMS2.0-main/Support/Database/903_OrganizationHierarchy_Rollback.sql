@@ -1,5 +1,5 @@
 /*
-  PROPOSAL / REVIEW ONLY — reverse Option A additive hierarchy on Local uathrms.
+  PROPOSAL / REVIEW ONLY — reverse Option A additive hierarchy on Local hrms.
   Do NOT run without explicit approval.
 
   Removes:

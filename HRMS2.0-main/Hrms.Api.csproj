@@ -3,7 +3,7 @@
   <PropertyGroup>
     <RootNamespace>Hrms</RootNamespace>
     <AssemblyName>Hrms.Api</AssemblyName>
-    <Description>HRMS API (.NET 10). Database-first; entities are scaffolded from uatHRMS.</Description>
+    <Description>HRMS API (.NET 10). Database-first; entities are scaffolded from HRMS.</Description>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

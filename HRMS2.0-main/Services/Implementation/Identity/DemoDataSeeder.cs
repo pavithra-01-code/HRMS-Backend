@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Hrms.Services.Implementation.Identity;
 
 /// <summary>
-/// Inserts the ESS sample rows into existing uatHRMS tables only. Idempotent by PublicId / business key.
+/// Inserts the ESS sample rows into existing HRMS tables only. Idempotent by PublicId / business key.
 /// </summary>
 public sealed partial class DemoDataSeeder(HrmsDbContext db, ILogger logger)
 {
@@ -150,7 +150,7 @@ public sealed partial class DemoDataSeeder(HrmsDbContext db, ILogger logger)
                 await EnsureAccessAccountsAsync(absExisting, admin, cancellationToken);
                 await EnsureWorkspaceAsync(absExisting, admin, cancellationToken);
                 await EnsureAtsDemoAsync(cancellationToken);
-                logger.LogInformation("Demo rows are present in existing uatHRMS tables for {Email}.", admin.Email);
+                logger.LogInformation("Demo rows are present in existing HRMS tables for {Email}.", admin.Email);
                 return;
             }
         }
@@ -213,7 +213,7 @@ public sealed partial class DemoDataSeeder(HrmsDbContext db, ILogger logger)
         await EnsureAccessAccountsAsync(abs, admin, cancellationToken);
         await EnsureWorkspaceAsync(abs, admin, cancellationToken);
         await EnsureAtsDemoAsync(cancellationToken);
-        logger.LogInformation("Demo rows are present in existing uatHRMS tables for {Email}.", admin.Email);
+        logger.LogInformation("Demo rows are present in existing HRMS tables for {Email}.", admin.Email);
     }
 
     async Task EnsureCompanyAsync(Guid publicId, string code, string name, CancellationToken cancellationToken)

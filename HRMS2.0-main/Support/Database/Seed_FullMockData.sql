@@ -1,7 +1,7 @@
 /*
   HRMS full mock data seed
   ------------------------
-  Target : SQL Server database uathrms (or any DB with the HRMS schema applied)
+  Target : SQL Server database hrms (or any DB with the HRMS schema applied)
   Safe   : idempotent for the DEMO company. Do NOT run against production/UAT.
 
   Sample logins
@@ -13,7 +13,7 @@
     6. IT Admin        it@gmail.com          ItAdmin@123
 
   Usage (example):
-    sqlcmd -S "(localdb)\MSSQLLocalDB" -d uathrms -E -C -I -i Seed_FullMockData.sql
+    sqlcmd -S "(localdb)\MSSQLLocalDB" -d hrms -E -C -I -i Seed_FullMockData.sql
 */
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

@@ -1,5 +1,5 @@
--- uatHRMS: enable web check-in/out for approved WFH rows that cover company-local today.
--- Run in SSMS against uatHRMS after manager approval if Check in/out still missing (legacy rows).
+-- HRMS: enable web check-in/out for approved WFH rows that cover company-local today.
+-- Run in SSMS against HRMS after manager approval if Check in/out still missing (legacy rows).
 
 DECLARE @Today date = CAST(SYSUTCDATETIME() AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' AS date);
 

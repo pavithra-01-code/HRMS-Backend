@@ -2,8 +2,8 @@
 .SYNOPSIS
     Applies the HRMS database scripts, in file-name order, to an EXISTING (empty) database.
 .EXAMPLE
-    ./Apply-Schema.ps1 -Server "localhost" -Database "uatHRMS"                       # Windows authentication
-    ./Apply-Schema.ps1 -Server "10.0.0.5" -Database "uatHRMS" -User "sa" -Password $env:HRMS_SQL_PASSWORD -IncludeSeed
+    ./Apply-Schema.ps1 -Server "localhost" -Database "HRMS"                       # Windows authentication
+    ./Apply-Schema.ps1 -Server "10.0.0.5" -Database "HRMS" -User "sa" -Password $env:HRMS_SQL_PASSWORD -IncludeSeed
 .NOTES
     Every script is idempotent, so the runner can be executed repeatedly.
     Order: numbered scripts (000..900) by name, then Alter_YYYYMMDD_*.sql by name.

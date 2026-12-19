@@ -1,12 +1,12 @@
 ﻿<#
 .SYNOPSIS
-  Copies ATS module data from local hrmsDev (CompanyId=1) to remote uatHRMS (CompanyId=9).
+  Copies ATS module data from local hrmsDev (CompanyId=1) to remote HRMS (CompanyId=9).
 #>
 param(
   [string]$LocalServer = "(localdb)\MSSQLLocalDB",
   [string]$LocalDb = "hrmsDev",
   [string]$RemoteServer = "tcp:78.46.94.121,5585",
-  [string]$RemoteDb = "uatHRMS",
+  [string]$RemoteDb = "HRMS",
   [string]$RemoteUser = "svc_prod_core_88",
   [string]$RemotePassword = "tkI7A3Apk087",
   [long]$SourceCompanyId = 1,

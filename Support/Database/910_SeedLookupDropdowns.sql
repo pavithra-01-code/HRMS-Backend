@@ -3,7 +3,7 @@
   Idempotent: uses uspSeedCompanyDefaults (CREATE OR ALTER in 900_SeedReference.sql).
 
   Usage:
-    sqlcmd -S ... -d uathrms -I -i 910_SeedLookupDropdowns.sql
+    sqlcmd -S ... -d hrms -I -i 910_SeedLookupDropdowns.sql
 */
 SET NOCOUNT ON;
 SET QUOTED_IDENTIFIER ON;
