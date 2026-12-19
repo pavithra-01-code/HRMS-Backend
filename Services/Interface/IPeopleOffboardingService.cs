@@ -1,0 +1,77 @@
+using Hrms.Models.Common;
+using Hrms.Models.Offboarding;
+using Microsoft.AspNetCore.Http;
+
+namespace Hrms.Services.Interface;
+
+public interface IPeopleOffboardingService
+{
+    Task<PeopleOffboardingAccessDto> GetAccessContextAsync(CancellationToken cancellationToken);
+    Task<PeopleOffboardingLookupsDto> GetLookupsAsync(CancellationToken cancellationToken);
+    Task<PeopleOffboardingKpiDto> GetDashboardKpisAsync(CancellationToken cancellationToken);
+    Task<PagedResult<PeopleOffboardingListDto>> SearchAsync(PeopleOffboardingFilterRequest request, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> CreateAsync(CreatePeopleOffboardingDto dto, CancellationToken cancellationToken);
+    Task<SyncPeopleOffboardingResultDto> SyncFromResignationsAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleOffboardingNoticePolicyDto>> ListPoliciesAsync(CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> SubmitAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ManagerAcknowledgeAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ManagerRejectAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> RequestClarificationAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ApproveAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> RejectAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> HoldAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ResumeAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> CancelAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ConfirmDatesAsync(Guid id, ConfirmPeopleOffboardingDatesDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> StartExitProcessAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> SubmitHandoverPlanAsync(Guid id, SubmitPeopleHandoverPlanDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ReviewHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> WorkTransferHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ClientTransferHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ConfirmHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> CompleteExitInterviewAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> StartSettlementAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> UploadSettlementAsync(Guid id, IFormFile file, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> GenerateDocumentAsync(Guid id, GeneratePeopleExitDocumentDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> GenerateAllDocumentsAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleExitDocumentPreviewDto> PreviewDocumentAsync(Guid id, Guid documentId, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> SubmitDocumentForApprovalAsync(Guid id, Guid documentId, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ApproveDocumentAsync(Guid id, Guid documentId, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> PublishDocumentAsync(Guid id, Guid documentId, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> VerifyPersonalEmailAsync(Guid id, CancellationToken cancellationToken);
+    Task<SendPeopleExitDocumentsResultDto> SendExitDocumentsAsync(Guid id, SendPeopleExitDocumentsDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDeactivationReadinessDto> GetDeactivationReadinessAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> DeactivateAccountAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> CompleteAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingDetailDto> ReopenAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingExceptionDto> CreateExceptionAsync(Guid id, CreatePeopleOffboardingExceptionDto dto, CancellationToken cancellationToken);
+    Task<PeopleOffboardingExceptionDto> ResolveExceptionAsync(Guid exceptionId, ResolvePeopleOffboardingExceptionDto dto, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<PeopleExitAssetDto>> ListExitAssetsAsync(Guid id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAssetDto>> ReceiveExitAssetAsync(Guid id, Guid allocationId, PeopleExitAssetReceiveDto dto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAssetDto>> UpdateExitAssetAsync(Guid id, Guid allocationId, PeopleExitAssetUpdateDto dto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAssetDto>> ReceiveAllExitAssetsAsync(Guid id, PeopleExitAssetReceiveDto dto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<MyExitAttachmentDto>> ListAssetEvidenceAsync(Guid id, CancellationToken cancellationToken);
+    Task<MyExitAttachmentDto> UploadAssetEvidenceAsync(Guid id, IFormFile file, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverBoardDto> GetAssetHandoverBoardAsync(PeopleAssetHandoverBoardRequest request, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> GetAssetHandoverAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> SaveAssetHandoverAsync(Guid id, UpsertPeopleAssetHandoverDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> SubmitAssetHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> ApproveAssetHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> RejectAssetHandoverAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAvailableAssetDto>> ListAvailableExitAssetsAsync(Guid id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleAssignableExitAssetDto>> ListAssignableExitAssetsAsync(Guid id, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAssetDto>> AddExitAssetAsync(Guid id, PeopleExitAssetAddDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> AddChecklistAssetAsync(Guid id, PeopleExitAssetChecklistAddDto dto, CancellationToken cancellationToken);
+    Task<IReadOnlyList<PeopleExitAssetDto>> MarkExitAssetsReturnedAsync(Guid id, PeopleExitAssetMarkReturnedDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> VerifyChecklistItemAsync(Guid id, Guid checklistItemId, PeopleExitAssetReceiveDto dto, CancellationToken cancellationToken);
+    Task<PeopleAssetHandoverPackageDto> UpdateChecklistItemAsync(Guid id, Guid checklistItemId, PeopleAssetHandoverItemUpdateDto dto, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> GetSettlementAsync(Guid id, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> UpsertSettlementAsync(Guid id, UpsertPeopleSettlementDto dto, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> SubmitSettlementAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> ApproveSettlementAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> RejectSettlementAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> MarkSettlementPaidAsync(Guid id, MarkSettlementPaidDto dto, IFormFile? evidence, CancellationToken cancellationToken);
+    Task<PeopleSettlementDto> CompleteSettlementAsync(Guid id, PeopleOffboardingRemarksDto dto, CancellationToken cancellationToken);
+}

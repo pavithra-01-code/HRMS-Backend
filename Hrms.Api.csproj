@@ -1,0 +1,135 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Hrms</RootNamespace>
+    <AssemblyName>Hrms.Api</AssemblyName>
+    <Description>HRMS API (.NET 10). Database-first; entities are scaffolded from uatHRMS.</Description>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\* - Copy*\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hrms.Payroll.Tests" />
+    <InternalsVisibleTo Include="Hrms.Identity.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+    <PackageReference Include="iTextSharp.LGPLv2.Core" Version="3.4.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.2.3" />
+    <PackageReference Include="UglyToad.PdfPig" Version="1.7.0-custom-5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Constant\Templates\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Constant\notification\**\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Constant\brand\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="appsettings.*.local.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Mappers\Administration\" />
+    <Folder Include="Mappers\Assets\" />
+    <Folder Include="Mappers\Attendance\" />
+    <Folder Include="Mappers\Employees\" />
+    <Folder Include="Mappers\Expenses\" />
+    <Folder Include="Mappers\HelpDesk\" />
+    <Folder Include="Mappers\Identity\" />
+    <Folder Include="Mappers\Leave\" />
+    <Folder Include="Mappers\Offboarding\" />
+    <Folder Include="Mappers\Onboarding\" />
+    <Folder Include="Mappers\Organization\" />
+    <Folder Include="Mappers\Payroll\" />
+    <Folder Include="Mappers\Performance\" />
+    <Folder Include="Mappers\Recruitment\" />
+    <Folder Include="Mappers\Surveys\" />
+    <Folder Include="Mappers\Training\" />
+    <Folder Include="Mappers\Workflow\" />
+    <Folder Include="Repositories\Implementation\Administration\" />
+    <Folder Include="Repositories\Implementation\Assets\" />
+    <Folder Include="Repositories\Implementation\Attendance\" />
+    <Folder Include="Repositories\Implementation\Employees\" />
+    <Folder Include="Repositories\Implementation\Expenses\" />
+    <Folder Include="Repositories\Implementation\HelpDesk\" />
+    <Folder Include="Repositories\Implementation\Identity\" />
+    <Folder Include="Repositories\Implementation\Leave\" />
+    <Folder Include="Repositories\Implementation\Offboarding\" />
+    <Folder Include="Repositories\Implementation\Onboarding\" />
+    <Folder Include="Repositories\Implementation\Organization\" />
+    <Folder Include="Repositories\Implementation\Payroll\" />
+    <Folder Include="Repositories\Implementation\Performance\" />
+    <Folder Include="Repositories\Implementation\Recruitment\" />
+    <Folder Include="Repositories\Implementation\Surveys\" />
+    <Folder Include="Repositories\Implementation\Training\" />
+    <Folder Include="Repositories\Implementation\Workflow\" />
+    <Folder Include="Repositories\Interface\Administration\" />
+    <Folder Include="Repositories\Interface\Assets\" />
+    <Folder Include="Repositories\Interface\Attendance\" />
+    <Folder Include="Repositories\Interface\Employees\" />
+    <Folder Include="Repositories\Interface\Expenses\" />
+    <Folder Include="Repositories\Interface\HelpDesk\" />
+    <Folder Include="Repositories\Interface\Identity\" />
+    <Folder Include="Repositories\Interface\Leave\" />
+    <Folder Include="Repositories\Interface\Offboarding\" />
+    <Folder Include="Repositories\Interface\Onboarding\" />
+    <Folder Include="Repositories\Interface\Organization\" />
+    <Folder Include="Repositories\Interface\Payroll\" />
+    <Folder Include="Repositories\Interface\Performance\" />
+    <Folder Include="Repositories\Interface\Recruitment\" />
+    <Folder Include="Repositories\Interface\Surveys\" />
+    <Folder Include="Repositories\Interface\Training\" />
+    <Folder Include="Repositories\Interface\Workflow\" />
+    <Folder Include="Validation\Administration\" />
+    <Folder Include="Validation\Assets\" />
+    <Folder Include="Validation\Attendance\" />
+    <Folder Include="Validation\Employees\" />
+    <Folder Include="Validation\Expenses\" />
+    <Folder Include="Validation\HelpDesk\" />
+    <Folder Include="Validation\Identity\" />
+    <Folder Include="Validation\Leave\" />
+    <Folder Include="Validation\Offboarding\" />
+    <Folder Include="Validation\Onboarding\" />
+    <Folder Include="Validation\Organization\" />
+    <Folder Include="Validation\Payroll\" />
+    <Folder Include="Validation\Performance\" />
+    <Folder Include="Validation\Recruitment\" />
+    <Folder Include="Validation\Surveys\" />
+    <Folder Include="Validation\Training\" />
+    <Folder Include="Validation\Workflow\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Hrms.Payroll.Tests\**" />
+    <Content Remove="Hrms.Payroll.Tests\**" />
+    <EmbeddedResource Remove="Hrms.Payroll.Tests\**" />
+    <None Remove="Hrms.Payroll.Tests\**" />
+    <Compile Remove="Hrms.Offboarding.Tests\**" />
+    <Content Remove="Hrms.Offboarding.Tests\**" />
+    <EmbeddedResource Remove="Hrms.Offboarding.Tests\**" />
+    <None Remove="Hrms.Offboarding.Tests\**" />
+    <Compile Remove="Hrms.Leave.Tests\**" />
+    <Content Remove="Hrms.Leave.Tests\**" />
+    <EmbeddedResource Remove="Hrms.Leave.Tests\**" />
+    <None Remove="Hrms.Leave.Tests\**" />
+    <Compile Remove="Hrms.Identity.Tests\**" />
+    <Content Remove="Hrms.Identity.Tests\**" />
+    <EmbeddedResource Remove="Hrms.Identity.Tests\**" />
+    <None Remove="Hrms.Identity.Tests\**" />
+    <None Include="Hrms.sln" />
+  </ItemGroup>
+
+</Project>

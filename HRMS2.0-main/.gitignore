@@ -1,0 +1,39 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+.vs/
+**/bin/
+**/obj/
+artifacts/
+**/TestResults/
+*.user
+*.suo
+appsettings.Development.local.json
+**/appsettings.Development.local.json
+App_Data/ems-screenshots/
+
+App_Data/ats-resumes/
+logs/
+
+# Accidental nested publish/check output (causes Windows MAX_PATH build failures)
+_build_*/
+.build-*/
+.verify-*/
+
+
+# Unwanted artifacts (uploads, zips, logs, scratch files, docs)
+uploads/
+App_Data/profile-documents/
+*.zip
+*.log
+tmp_*
+node_modules/
+Support/Prompt.txt
+docs/
+
+
+.tmp_*
+*.bak*
+**/_tmp_*
+
