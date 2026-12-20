@@ -19,7 +19,7 @@ public sealed class AttendanceSchemaPatchHostedService(
         IF COL_LENGTH(N'lve.LeavePolicy', N'ApprovalJson') IS NULL
             ALTER TABLE [lve].[LeavePolicy] ADD [ApprovalJson] nvarchar(max) NOT NULL
                 CONSTRAINT [DF_lve_LeavePolicy_ApprovalJson]
-                DEFAULT (N'{"required":true,"managerApproval":true,"hrApproval":false}');
+                DEFAULT (N'{{"required":true,"managerApproval":true,"hrApproval":false}}');
 
         IF COL_LENGTH(N'lve.LeaveType', N'IsDescriptionMandatory') IS NULL
             ALTER TABLE [lve].[LeaveType] ADD [IsDescriptionMandatory] bit NOT NULL

@@ -129,6 +129,11 @@
     <Content Remove="Hrms.Identity.Tests\**" />
     <EmbeddedResource Remove="Hrms.Identity.Tests\**" />
     <None Remove="Hrms.Identity.Tests\**" />
+    <!-- Nested copy of the same API. Compiling it with the root project duplicates every type. -->
+    <Compile Remove="HRMS2.0-main\**" />
+    <Content Remove="HRMS2.0-main\**" />
+    <EmbeddedResource Remove="HRMS2.0-main\**" />
+    <None Remove="HRMS2.0-main\**" />
     <None Include="Hrms.sln" />
   </ItemGroup>
 
